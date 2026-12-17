@@ -2,8 +2,6 @@
 
 **Project: Predictive Dispatch and Location Optimization for Robotaxis Using Machine Learning**
 
-**Student:** Sophie Jin
-
 ## **1. Project Approach and Overall Strategy**
 
 The goal is to build a machine learning system that predicts where and when robotaxi passengers are likely to request rides, then uses those predictions to recommend where idle vehicles should be positioned.
