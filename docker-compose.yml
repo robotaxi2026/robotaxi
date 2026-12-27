@@ -1,0 +1,22 @@
+services:
+  sumo:
+    image: ghcr.io/eclipse-sumo/sumo:latest
+    container_name: sumo-sim
+    working_dir: /projects
+    # Keep the container alive in detached mode so you can exec into it anytime
+    command: tail -f /dev/null
+    restart: unless-stopped
+    environment:
+      - DISPLAY=${DISPLAY}
+      - WAYLAND_DISPLAY=${WAYLAND_DISPLAY}
+      - XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR}
+      - PULSE_SERVER=${PULSE_SERVER}
+    volumes:
+      # Mount your local simulation files
+      - ./sumo_projects:/projects
+      # Mount WSLg sockets for GUI forwarding (Windows 11)
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /mnt/wslg:/mnt/wslg:rw
+    # Expose TraCI port if connecting external Python scripts from the host
+    ports:
+      - "8813:8813"
