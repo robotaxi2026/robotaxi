@@ -1,0 +1,18 @@
+<routes>
+    <!-- Taxi vehicle type: the has.taxi.device param gives every vehicle of this type a taxi device -->
+    <vType id="taxi" vClass="taxi" personCapacity="4" emissionClass="Energy/default">
+        <param key="has.taxi.device" value="true"/>
+        <param key="has.battery.device" value="true"/>
+        <param key="device.battery.capacity" value="60000"/>
+        <param key="device.battery.chargeLevel" value="54000"/>
+    </vType>
+
+    <!-- Two taxis; trips just give an initial position, after which the taxi device keeps them alive -->
+    <trip id="taxi0" type="taxi" depart="0" from="A0B0" to="B0C0"/>
+    <trip id="taxi1" type="taxi" depart="0" from="E4D4" to="D4C4"/>
+
+    <!-- Three passengers requesting taxi rides -->
+    <person id="p0" depart="10"><ride from="B1C1" to="D3E3" lines="taxi"/></person>
+    <person id="p1" depart="40"><ride from="D4D3" to="A1A2" lines="taxi"/></person>
+    <person id="p2" depart="120"><ride from="C2C3" to="A0B0" lines="taxi"/></person>
+</routes>

@@ -6,7 +6,7 @@ __pycache__/
 
 # large / regenerable data
 data/raw/
-data/processed/
+# data/processed/
 sumo_projects/manhattan/runs/
 results/experiments/
 
