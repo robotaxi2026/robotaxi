@@ -6,7 +6,10 @@ __pycache__/
 
 # large / regenerable data
 data/raw/
+
 # data/processed/
+data/processed/trips_clean.parquet
+
 sumo_projects/manhattan/runs/
 results/experiments/
 
