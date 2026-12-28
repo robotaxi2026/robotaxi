@@ -17,6 +17,6 @@ services:
       # Mount WSLg sockets for GUI forwarding (Windows 11)
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
       - /mnt/wslg:/mnt/wslg:rw
-    # Expose TraCI port if connecting external Python scripts from the host
+    # Expose TraCI ports for host Python controllers (one port per parallel run)
     ports:
-      - "8813:8813"
+      - "8813-8836:8813-8836"

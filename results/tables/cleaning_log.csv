@@ -1,0 +1,10 @@
+rule,description,2025-01,2025-02,2025-03,total,pct_of_raw
+raw_rows,rows in raw files,3475226,3577543,4145257,11198026,100.0
+missing_timestamp,pickup or drop-off time missing,0,0,0,0,0.0
+outside_study_period,"pickup outside [2025-01-05, 2025-04-01)",364095,0,4,364099,3.25
+outside_study_area,zones not in Manhattan study set (internal_only),472313,568842,766543,1807698,16.14
+duration_out_of_range,"duration outside [1, 180] min",22731,27822,47570,98123,0.88
+distance_out_of_range,"distance outside [0.1, 50] mi",64455,77136,70794,212385,1.9
+speed_too_high,average speed > 60 mph,132,160,129,421,0.0
+passenger_count_too_high,passenger_count > 6 (NaN/0 kept),0,0,0,0,0.0
+kept_rows,rows kept,2551500,2903583,3260217,8715300,77.83

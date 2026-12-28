@@ -1,0 +1,70 @@
+# Experiment configuration — single source of truth for all scripts.
+# See plan/robotaxi_project_plan.md §2. Values marked TBD are filled by later tasks.
+
+seed: 42
+
+data:
+  years_months: ["2025-01", "2025-02", "2025-03"]
+  start_date: "2025-01-05"            # first day of NYC congestion pricing
+  taxi_type: yellow
+  borough: Manhattan
+  exclude_zones: [103, 104, 105, 264, 265]   # islands + Unknown/NA
+  boundary_rule: internal_only        # internal_only | pickup_in_manhattan
+  trip_data_url: "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_{ym}.parquet"
+  zone_lookup_url: "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv"
+  zone_shapes_url: "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip"
+
+cleaning:
+  min_duration_min: 1
+  max_duration_min: 180
+  min_distance_mi: 0.1
+  max_distance_mi: 50
+  max_speed_mph: 60
+  passenger_count_max: 6
+
+split:
+  train_end: "2025-02-28"
+  val_end: "2025-03-07"               # test = 2025-03-08 .. 2025-03-31
+  sim_days: []                        # TBD: 6 weekdays + 2 weekend days from test period
+
+forecast:
+  window_min: 30
+  horizon_windows: 1
+  holidays: ["2025-01-20", "2025-02-17"]   # MLK Day, Presidents' Day
+
+sumo:
+  host_dir: sumo_projects/manhattan   # mounted in container as /projects/manhattan
+  container_dir: /projects/manhattan
+  compose_service: sumo
+  net_file: net/manhattan.net.xml
+  step_length_s: 1.0
+  dispatch_period_s: 30
+  base_port: 8813
+  max_parallel: 16
+  sim_begin: "04:00"                  # service day 04:00 -> 04:00 next day
+  sim_end: "28:00"
+  speed_calibration: {}               # filled by T5.4, per time bucket
+
+simulation:
+  demand_sample_frac: 0.10
+  max_wait_min: 10
+  reposition_interval_min: 30
+  vehicle_capacity: 1
+  fleet_sizes: []                     # TBD after pilot T5.6
+
+vehicle_types:
+  ice: {emissionClass: "HBEFA4/PC_petrol_Euro-6d"}
+  ev:  {emissionClass: "Energy/default", battery_wh: 60000}
+
+service_targets:
+  service_rate_min: 0.95
+  avg_wait_max_min: 5.0
+  p90_wait_max_min: 10.0
+
+energy:
+  ice_hybrid_mpg: 45
+  ice_gasoline_mpg: 25
+  kg_co2_per_gallon: 8.887            # EPA
+  grid_kg_co2_per_kwh: null           # TBD (T3.3): eGRID NYCW subregion; record year + source
+  soc_init: 0.90
+  soc_min: 0.15
