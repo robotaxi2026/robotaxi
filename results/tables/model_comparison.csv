@@ -1,0 +1,5 @@
+model,mae,rmse,r2,wape,n,chosen_config,val_mae
+historical_average,6.3722,12.2287,0.9285,0.1913,74880,{},6.3569
+ridge,6.1233,10.995,0.9422,0.1838,74880,{'alpha': 100},6.1549
+random_forest,5.611,10.417,0.9481,0.1685,74880,{'max_depth': None},5.6656
+xgboost,5.3131,10.1015,0.9512,0.1595,74880,"{'max_depth': 6, 'learning_rate': 0.03, 'objective': 'count:poisson', 'n_estimators': 2204}",5.2937

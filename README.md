@@ -6,7 +6,7 @@ This research project tests whether machine-learning demand forecasting and pred
 
 ## Approach
 
-1. **Data:** NYC TLC yellow taxi trips for January–March 2025 (starting 5 Jan 2025, when congestion pricing began), restricted to Manhattan taxi zones.
+1. **Data:** NYC TLC yellow taxi trips for January–March 2025 (starting 5 Jan 2025, when congestion pricing began), restricted to 65 Manhattan taxi zones (the small islands, including Roosevelt Island, are excluded).
 2. **Forecasting:** predict 30-minute pickup demand in each zone (historical average, Ridge, Random Forest, and XGBoost).
 3. **Simulation:** replay real trip requests in **SUMO** on an OpenStreetMap road network of Manhattan. A Python controller dispatches and repositions taxis through **TraCI** using SUMO's taxi device.
 4. **Experiments:** compare five scenarios on identical demand, each isolating one effect:
@@ -27,10 +27,10 @@ The research protocol in `reports/research_protocol.md` has the full hypotheses,
 |---|---|
 | 1. Research foundation (protocol, literature, environment, SUMO smoke test) | ✅ Done |
 | 2. Data pipeline (2025 TLC data → 8.7M cleaned Manhattan trips, demand grid, travel-time matrix) | ✅ Done |
-| 3. Baseline analysis and SUMO Manhattan network | ⏳ Next |
-| 4. Demand forecasting | ☐ |
-| 5. SUMO robotaxi simulation and dispatch | ☐ |
-| 6. Experiments | ☐ |
+| 3. Baseline analysis and SUMO Manhattan network (baseline report, 6 charts, 11.6k-edge network, zone-to-edge mapping) | ✅ Done |
+| 4. Demand forecasting (XGBoost MAE 5.31 vs 6.37 baseline; **H1 supported, −16.6%**) | ✅ Done |
+| 5. SUMO robotaxi simulation and dispatch (calibrated; pilot-day F_min: reactive 400, predictive 265) | ✅ Done |
+| 6. Experiments | ⏳ Next |
 | 7. Reporting | ☐ |
 
 ## Setup
@@ -48,7 +48,20 @@ pip install -r requirements.txt
 
 # 3. Check that everything works
 python -m src.data.pipeline               # download + build all processed data (~1 min after download)
-pytest -q                                  # config and data tests
+python -m src.analysis.baseline           # baseline metrics + charts (Phase 3)
+python -m src.simulation.build_network    # SUMO networks from OpenStreetMap (needs Docker)
+python -m src.simulation.zone_edges       # zone -> pickup edges mapping
+python -m src.simulation.validate_network # routing checks
+python -m src.ml.feature_engineering      # forecasting features + split (Phase 4)
+python -m src.ml.train_model              # tune + train 4 models (~3 min)
+python -m src.ml.evaluate_model           # test metrics, H1 decision, charts
+python -m src.ml.export_forecasts         # test-period forecasts for the simulator
+python -m src.simulation.calibrate_speed  # SUMO speed calibration vs TLC times (~5 min)
+python -m src.simulation.fit_eta          # dispatcher ETA correction on a validation day (~12 min)
+python -m src.run_experiments pilot       # pilot: S2 fleet sizes 100-800 on the pilot day
+python -m src.dispatch.fleet_optimizer S2 S3 --days pilot   # F_min search
+python -m src.simulation.validate_dispatch --fleet 350      # greedy cross-check + perfect-forecast sanity test
+pytest -q                                  # all tests
 python -m src.simulation.smoke_taxi        # SUMO taxi smoke test: all checks should PASS
 ```
 

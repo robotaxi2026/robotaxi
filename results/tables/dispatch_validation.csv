@@ -1,0 +1,5 @@
+variant,fleet,day,service_rate,wait_mean_min,wait_p90_min,empty_ratio,km_total,km_reposition,utilization,n_repositioned,teleports
+"reactive (ours, S2)",350,2025-03-19,0.9924,5.3187,10.6833,0.2679,51745.7636,0.0,0.2749,0.0,21.0
+greedy (SUMO built-in),350,2025-03-19,0.9961,6.828,16.45,0.3028,53885.0983,0.0,0.2679,0.0,17.0
+"predictive, perfect forecast",350,2025-03-19,0.9995,3.0315,6.1367,0.4905,74980.4076,27933.7824,0.2782,3106.0,80.0
+"predictive, XGBoost forecast (S3)",350,2025-03-19,0.9989,3.0661,6.4167,0.4413,68341.0272,21222.8496,0.2779,2586.0,63.0

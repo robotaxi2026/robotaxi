@@ -36,7 +36,7 @@ def trips():
 # --- T2.3 cleaned trips ---------------------------------------------------------
 
 def test_zone_set(zones, cfg):
-    assert len(zones) == 66
+    assert len(zones) == 65   # 69 Manhattan zones minus 103-105 (islands) and 202 (Roosevelt Island)
     assert not zones & set(cfg["data"]["exclude_zones"])
 
 

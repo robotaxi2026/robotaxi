@@ -3,16 +3,27 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .pytest_cache/
+*.zip
 
 # large / regenerable data
-data/raw/
+data/
+models/
+# large model binaries (rebuilt by python -m src.ml.train_model)
+# models/*.joblib
 
-# data/processed/
-data/processed/trips_clean.parquet
+# results/experiments/
 
+# SUMO project runs
 sumo_projects/manhattan/runs/
-results/experiments/
 
 # SUMO run outputs
 sumo_projects/**/personinfo.xml
 sumo_projects/**/tripinfo.xml
+
+# SUMO networks are rebuilt from the committed OSM snapshot (manhattan.net.xml is ~52 MB)
+sumo_projects/**/*.net.xml
+sumo_projects/**/*.drop_edges.txt
+sumo_projects/**/*.validation*.xml
+
+# calibration probe files (rebuilt by python -m src.simulation.calibrate_speed)
+sumo_projects/manhattan/calibration/

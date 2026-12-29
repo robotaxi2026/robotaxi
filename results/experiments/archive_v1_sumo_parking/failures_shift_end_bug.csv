@@ -1,0 +1,477 @@
+run_id,error,traceback
+2025-03-19_S2_F300_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S2_F400_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S2_F500_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S2_F600_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S2_F200_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S2_F100_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S2_F700_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S2_F350_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S2_F800_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S2_F250_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S2_F450_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S3_F200_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S3_F250_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S3_F350_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S3_F300_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S3_F400_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S3_F450_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S3_F500_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S3_F350_f0.1_s42_fc-perfectx1,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S3_F600_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S2_F300_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S2_F350_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S2_F400_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S2_F450_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S2_F250_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S2_F200_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S2_F600_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"
+2025-03-19_S2_F500_f0.1_s42,TraCIException: Vehicle 'taxi0' is not known,"Traceback (most recent call last):
+  File ""/mnt/c/github/robotaxi/src/run_experiments.py"", line 40, in _run_one
+    return run_simulation(spec, _PORT, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/src/simulation/sumo_controller.py"", line 266, in run_simulation
+    conn.vehicle.setSpeedFactor(tid, f)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/_vehicletype.py"", line 310, in setSpeedFactor
+    self._setCmd(tc.VAR_SPEED_FACTOR, typeID, ""d"", factor)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/domain.py"", line 187, in _setCmd
+    self._connection._sendCmd(self._cmdSetID, varID, objectID, format, *values)
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 235, in _sendCmd
+    return self._sendExact()
+           ^^^^^^^^^^^^^^^^^
+  File ""/mnt/c/github/robotaxi/.venv/lib/python3.12/site-packages/traci/connection.py"", line 146, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Vehicle 'taxi0' is not known
+"

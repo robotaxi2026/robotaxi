@@ -1,0 +1,4 @@
+vehicle,assumption,passenger_miles,co2_tonnes_total,co2_tonnes_per_day,co2_g_per_passenger_mile,co2_kg_per_trip,evidence
+Gasoline taxi,25 mpg,17175102,6105.4,70.99,355.5,0.701,"Estimated (lower bound: passenger miles only, empty miles excluded)"
+Hybrid taxi,45 mpg,17175102,3391.9,39.44,197.5,0.389,"Estimated (lower bound: passenger miles only, empty miles excluded)"
+Electric taxi (NYC grid),"0.3 kWh/mi, eGRID2023 NYCW",17175102,2343.3,27.25,136.4,0.269,"Estimated (lower bound: passenger miles only, empty miles excluded)"

@@ -28,7 +28,7 @@ A rejected hypothesis is still a valid result and will be reported as such.
 ### 3.1 Data
 - **Source:** NYC TLC yellow taxi trip records, January–March 2025.
 - **Study period:** 5 Jan 2025 to 31 Mar 2025. This starts on the first day of congestion pricing, so the whole period falls under one pricing regime.
-- **Geography:** Manhattan taxi zones, excluding zones 103, 104, and 105 (Governors, Ellis, and Liberty Islands) and zones 264 and 265 (Unknown).
+- **Geography:** 65 Manhattan taxi zones, excluding zones 103, 104, and 105 (Governors, Ellis, and Liberty Islands), zone 202 (Roosevelt Island), and zones 264 and 265 (Unknown).
 - **Trips included:** pickup and drop-off both in Manhattan (`internal_only`). As a sensitivity check, trips with a Manhattan pickup will also be included, with out-of-Manhattan drop-offs clipped to the nearest boundary zone.
 
 ### 3.2 Chronological data split
@@ -44,7 +44,7 @@ All simulations run only on test days, using forecasts from a model that never s
 ### 3.3 Simulation
 - **Engine:** SUMO (Docker container) with the taxi device. A Python controller connects over TraCI and makes the dispatch and repositioning decisions.
 - **Demand:** a fixed, seeded 10% random sample of each simulated day's trips. Each trip becomes a SUMO person requesting a taxi at the historical pickup time. Pickup and drop-off streets are sampled within the zone, weighted by street length.
-- **Simulated days:** 8 days from the test period (6 weekdays and 2 weekend days), chosen before any simulation is run. Every scenario runs on the same days, so comparisons are paired.
+- **Simulated days:** 8 days from the test period (6 weekdays and 2 weekend days), chosen before any simulation is run: one random Monday–Friday each, one extra random weekday, one Saturday, and one Sunday (seed 42). The days are **8, 10, 19, 20, 21, 23, 25, and 27 March 2025**. Every scenario runs on the same days, so comparisons are paired.
 - **Travel times:** edge speeds are calibrated per time-of-day bucket so that SUMO trip times match the median TLC trip times (target: within ±10%).
 
 ### 3.4 Scenarios
@@ -137,3 +137,5 @@ These targets are design choices for the experiment, not measured NYC performanc
 | Date | Change | Reason |
 |---|---|---|
 | — | v1.0 | Initial protocol |
+| 2026-12-29 | v1.2: dispatch rules made precise (no change of intent). Reactive: a taxi is assigned only if its estimated arrival is within the request's remaining 10-minute limit. Predictive: supply shared in proportion to forecast demand; moves are greedy, shortest first, never longer than the 30-minute window. Robotaxis (S2–S4) park when idle via the controller. | Implementation details settled in Phase 5, before any 8-day experiment. The pilot-day results (Phase 5) were seen; the hypotheses, targets, and scenarios are unchanged. |
+| 2026-12-28 | v1.1: zone 202 (Roosevelt Island) excluded from the study area; 66 → 65 zones | Re-scoped to keep the project simple. Roosevelt Island is reachable by car only via Queens, which would require modelling Queens streets, and it has 0.003% of pickups (295 of 8.7M). Made after Phase 3, before any forecasting or simulation, so no results were seen. Effect: 3,198 fewer trips (8,715,300 → 8,712,102). |

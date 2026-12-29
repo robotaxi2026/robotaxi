@@ -8,7 +8,9 @@ data:
   start_date: "2025-01-05"            # first day of NYC congestion pricing
   taxi_type: yellow
   borough: Manhattan
-  exclude_zones: [103, 104, 105, 264, 265]   # islands + Unknown/NA
+  # 103-105 Governors/Ellis/Liberty Islands; 202 Roosevelt Island (re-scoped out: reachable by car
+  # only via Queens, 0.003% of pickups); 264/265 Unknown/NA
+  exclude_zones: [103, 104, 105, 202, 264, 265]
   boundary_rule: internal_only        # internal_only | pickup_in_manhattan
   trip_data_url: "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_{ym}.parquet"
   zone_lookup_url: "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv"
@@ -25,7 +27,12 @@ cleaning:
 split:
   train_end: "2025-02-28"
   val_end: "2025-03-07"               # test = 2025-03-08 .. 2025-03-31
-  sim_days: []                        # TBD: 6 weekdays + 2 weekend days from test period
+  # Chosen before any simulation (protocol §3.3): with seed 42, one random Mon..Fri each, one extra
+  # random weekday, one Saturday, one Sunday, from 8-30 Mar (31 Mar excluded: its service day
+  # runs into 1 Apr, outside the data).
+  sim_days: ["2025-03-08", "2025-03-10", "2025-03-19", "2025-03-20",
+             "2025-03-21", "2025-03-23", "2025-03-25", "2025-03-27"]
+  pilot_day: "2025-03-19"             # Wednesday; used for the pilot run and calibration checks
 
 forecast:
   window_min: 30
@@ -40,21 +47,43 @@ sumo:
   step_length_s: 1.0
   dispatch_period_s: 30
   base_port: 8813
-  max_parallel: 16
+  max_parallel: 6                     # RAM-bound: ~1-1.5 GB per run (SUMO + controller), ~9 GB free
   sim_begin: "04:00"                  # service day 04:00 -> 04:00 next day
   sim_end: "28:00"
-  speed_calibration: {}               # filled by T5.4, per time bucket
+  speed_calibration:                  # T5.4: vehicle speed factor per time bucket
+    night: 1.5258
+    weekday_am_peak: 0.7620
+    weekday_pm_peak: 0.7310
+    weekday_offpeak: 0.8090
+    weekend: 0.9023
+
+  eta_correction:                    # T5.4: dispatcher ETA multiplier per bucket (fit on 2025-03-05)
+    night: 2.7206
+    weekday_am_peak: 1.7458
+    weekday_pm_peak: 1.7884
+    weekday_offpeak: 1.8295
+    weekend: 1.8089
 
 simulation:
   demand_sample_frac: 0.10
   max_wait_min: 10
   reposition_interval_min: 30
   vehicle_capacity: 1
-  fleet_sizes: []                     # TBD after pilot T5.6
+  charging: off                       # T5.10 MVP: no charging simulated; SOC tracked, taxis below soc_min reported
+  # T5.6 pilot (S2, 19 Mar): F_min(reactive) between 300 (waits too long) and 400 (all targets met).
+  fleet_sizes: [200, 250, 300, 350, 400, 450, 500, 600]
 
 vehicle_types:
   ice: {emissionClass: "HBEFA4/PC_petrol_Euro-6d"}
   ev:  {emissionClass: "Energy/default", battery_wh: 60000}
+
+# Scenario definitions (protocol §3.4). Fleet size is set per run.
+scenarios:
+  S0: {vehicle: ice, idle: randomCircling, dispatch: reactive}    # conventional taxi
+  S1: {vehicle: ev,  idle: randomCircling, dispatch: reactive}    # electric taxi
+  S2: {vehicle: ev,  idle: stop,           dispatch: reactive}    # electric robotaxi
+  S3: {vehicle: ev,  idle: stop,           dispatch: predictive}  # predictive robotaxi (F_ref)
+  S4: {vehicle: ev,  idle: stop,           dispatch: predictive}  # optimized robotaxi (F_min(S3))
 
 service_targets:
   service_rate_min: 0.95
@@ -65,6 +94,12 @@ energy:
   ice_hybrid_mpg: 45
   ice_gasoline_mpg: 25
   kg_co2_per_gallon: 8.887            # EPA
-  grid_kg_co2_per_kwh: null           # TBD (T3.3): eGRID NYCW subregion; record year + source
+  # EPA eGRID2023 (rev2, released 2025-06-12), Table 1, subregion NYCW (NPCC NYC/Westchester):
+  # total output CO2 rate 864.469 lb/MWh -> x 0.45359237 / 1000 = 0.39212 kg CO2 per kWh GENERATED.
+  # CO2 (not CO2e) to match the EPA gasoline factor, which is CO2-only.
+  grid_kg_co2_per_kwh: 0.39212
+  grid_gross_loss: 0.042              # eGRID2023 Table 1 "Grid Gross Loss" for NYCW (transmission/distribution)
+  ev_charging_efficiency: 0.90        # wall -> battery; sensitivity 0.85-0.95
+  ev_kwh_per_mile_assumed: 0.30       # battery-side; only for pre-simulation estimates (SUMO measures it later)
   soc_init: 0.90
   soc_min: 0.15

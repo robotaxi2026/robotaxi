@@ -63,6 +63,12 @@ def _connect_with_handshake(port: int, label: str, timeout_s: float = 60.0):
             time.sleep(0.5)
 
 
+def stop_sumo_on_port(port: int, service: str = "sumo") -> None:
+    """Kill the SUMO server listening on `port` (only the one this controller started)."""
+    subprocess.run(["docker", "compose", "exec", "-T", service, "pkill", "-9", "-f",
+                    f"remote-port {port} "], cwd=REPO_ROOT, check=False)
+
+
 def stop_all_sumo(service: str = "sumo") -> None:
     """Kill every SUMO server in the container (cleanup after a crashed controller)."""
     subprocess.run(["docker", "compose", "exec", "-T", service, "pkill", "-9", "-x", "sumo"],

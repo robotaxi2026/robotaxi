@@ -1,0 +1,21 @@
+metric,value,unit,evidence
+Study period,2025-01-05 to 2025-03-31,,Observed
+Days,86,days,Observed
+Trips (Manhattan-internal),8712102,trips,Observed
+"Trips per day, mean",101303.512,trips/day,Observed
+"Trips per day, weekday mean",101009.949,trips/day,Observed
+"Trips per day, weekend/holiday mean",101945.0,trips/day,Observed
+"Trips per hour, mean",4220.98,trips/hour,Observed
+"Trips per hour, maximum",11545,trips/hour,Observed
+Busiest hour,2025-03-20 21:00:00,,Observed
+Passenger-carrying hours,1782468.231,vehicle-hours,Observed
+Passenger-carrying miles,17175102.38,miles,Observed
+"Trip duration, mean",12.276,min,Observed
+"Trip duration, median",10.9,min,Observed
+"Trip distance, mean",1.971,miles,Observed
+"Trip distance, median",1.54,miles,Observed
+Share of trips with passenger count recorded,0.817,fraction,Observed
+"Passengers per trip, mean (where recorded)",1.285,passengers,Observed
+Share of trips charged CBD congestion fee,0.783,fraction,Observed
+Share of pickups in top 10 zones,0.391,fraction,Observed
+Busiest pickup zone (LocationID),161,,Observed

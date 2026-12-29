@@ -22,6 +22,19 @@ High-school science research project: does ML demand forecasting plus predictive
 ```bash
 docker compose up -d                              # start SUMO container
 .venv/bin/python -m src.data.pipeline             # Phase 2 data pipeline (idempotent; --force rebuilds)
+.venv/bin/python -m src.analysis.baseline          # Phase 3 baseline metrics + charts
+.venv/bin/python -m src.simulation.build_network   # SUMO networks (OSM -> netconvert in Docker -> SCC trim)
+.venv/bin/python -m src.simulation.zone_edges      # zone -> pickup/drop-off edges
+.venv/bin/python -m src.simulation.validate_network  # routing acceptance checks
+.venv/bin/python -m src.ml.feature_engineering     # Phase 4 features + split
+.venv/bin/python -m src.ml.train_model             # tune + train (~3 min, 16 threads)
+.venv/bin/python -m src.ml.evaluate_model          # test metrics, H1, ml_* charts
+.venv/bin/python -m src.ml.export_forecasts        # data/processed/forecasts_test.parquet
+.venv/bin/python -m src.simulation.calibrate_speed # T5.4 speed factors -> config
+.venv/bin/python -m src.simulation.fit_eta         # T5.4 dispatcher ETA correction (validation day) -> config
+.venv/bin/python -m src.run_experiments pilot      # T5.6 pilot batch (parallel, cached)
+.venv/bin/python -m src.dispatch.fleet_optimizer S2 S3 --days pilot   # T5.8 F_min
+.venv/bin/python -m src.simulation.validate_dispatch --fleet 350      # T5.3 / T5.7 checks
 .venv/bin/python -m pytest -q                     # tests
 .venv/bin/python -m src.simulation.smoke_taxi     # SUMO/TraCI end-to-end check
 docker compose exec -T sumo <cmd>                 # run SUMO tools (netconvert, duarouter, ...)
@@ -37,6 +50,24 @@ Run modules with `python -m src.<pkg>.<module>` from the repo root.
 - **Container Python is broken for data work** (numpy 2 vs pandas). Do not run pandas or ML code in the container.
 - **`traci`/`sumolib` must match the container's SUMO version** (currently 1.29.0). If the image updates, re-pin them.
 - Never enable `--fcd-output` on full Manhattan runs, because the output is huge.
+- The networks are trimmed to one strongly connected component. Keep it that way after any rebuild (`largest_scc_edges`), or taxis get trapped on one-way stubs.
+- Pickup edges exclude bridges and tunnels (OSM tags imported via `--osm.extra-attributes bridge,tunnel`) and bridge approach/exit ramps (by name, `is_bridge_ramp`). Without this, bridge decks get mapped to zones they pass over.
+- **Scope: 65 Manhattan zones.** Roosevelt Island (202) is excluded along with 103–105, 264, and 265 (`data.exclude_zones`). No Queens streets are downloaded; Roosevelt Island's streets are dropped by the strongly-connected trimming.
+- When running scripts through a pipe, check the exit code. A traceback can be hidden by `| tail`.
+- **Forecasts are for full demand.** `forecasts_test.parquet` must be scaled by `simulation.demand_sample_frac` in the simulator. It deliberately has no actual-demand column, so don't add one. Perfect-forecast experiments read `zone_demand_30min.parquet`.
+- The XGBoost model uses `count:poisson`, so its SHAP values (`pred_contribs`) are in log(expected pickups). Don't present them as pickups.
+- `models/random_forest.joblib` is about 129 MB and gitignored; `train_model` rebuilds it.
+- **Simulation runs (Phase 5):**
+  - One run = `RunSpec` → `run_simulation(spec, port)`. Batches go through `run_batch` (cached by `run_id` in `results/experiments/*.json`). Change code that affects results → archive or delete the stale JSONs, or the cache silently reuses them.
+  - Scripts that call `run_batch` must have an `if __name__ == "__main__":` guard (spawned workers re-import the main module).
+  - `max_parallel: 6` is RAM-bound (about 1–1.5 GB per run; other containers use part of the 24 GB). A full day takes 20–50 min with 6 in parallel; small fleets are slowest.
+- **SUMO taxi pitfalls found in Phase 5:**
+  - SUMO's `stop` idle mode cannot be repositioned (it re-parks every step). The controller parks robotaxis itself (`park`/`unpark`), and SUMO runs `randomCircling`.
+  - Lane 0 is often a sidewalk (`--sidewalks.guess`). Stops must use the rightmost lane that allows taxis (`stop_lane`).
+  - SUMO's taxi device ends service 8 h after start by default (`device.taxi.end`), removing cruising taxis. The vType sets it to 1e7. The controller raises if any taxi disappears.
+  - `vehicle.getDistance` returns −2³⁰ (invalid) while teleporting. The ledger skips negative readings.
+  - `findRoute` travel times underestimate real pickup times. ETAs are multiplied by `sumo.eta_correction` (fitted on a validation day, never a test day).
+  - Battery: use net energy = `totalEnergyConsumed − totalEnergyRegenerated` from tripinfo.
 
 ## Research rules (important)
 
@@ -53,4 +84,29 @@ Run modules with `python -m src.<pkg>.<module>` from the repo root.
 - Large or regenerable outputs are not in git: `data/raw`, `data/processed`, `sumo_projects/manhattan/runs`, `results/experiments`.
 - Each pipeline script is idempotent: it skips work whose outputs already exist unless forced.
 - Tests go in `tests/`, and every task's acceptance check should be a pytest where practical.
-- When a phase finishes, update the status table in `README.md`.
+
+## End-of-phase documentation (required)
+
+When a phase is finished, before reporting it done, do all of the following (N = phase number):
+
+1. **Chat history → `plan/chat-history-pN.md`.** A chronological record of the phase's session:
+   - each user request;
+   - what was done (files created or changed, commands run);
+   - problems found and how they were fixed;
+   - decisions and their reasons;
+   - key numbers, exact, copied from real outputs.
+
+   End with the state at the end of the phase and the open items. Follow the format of `plan/chat-history-p3.md`. (Phases 1–2 and the planning sessions are in `plan/history.md`.)
+2. **Tutorial → `docs/tutorial-pN.md`.** A step-by-step tutorial for the student. For each task:
+   - **What to do:** the exact commands.
+   - **Why:** the concept behind it.
+   - **What to check:** a checklist with the expected numbers from the real run.
+
+   Include the lessons learned from bugs found during the phase, a summary checklist, a "write it down for your paper" list, and review questions. Follow the format of `docs/tutorial-p2.md` and `docs/tutorial-p3.md`.
+3. **Status updates:**
+   - In `plan/robotaxi_project_plan.md`, add "**Done:** …" with results to each finished task, and mark the gate.
+   - In `README.md`, update the phase status table and the commands.
+   - In this file, add new commands and gotchas.
+   - Add a short summary entry to `plan/history.md`.
+
+Only use numbers that came from actual runs. Re-check derived claims (percentages, ratios) before writing them.

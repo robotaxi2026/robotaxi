@@ -1,0 +1,3 @@
+scenario,fmin,largest_infeasible,days,service_rate,wait_mean_min,wait_p90_min,n_days,evidence
+S2,400,395,2025-03-19,0.9982,4.7635,9.85,1,Simulated
+S3,265,255,2025-03-19,0.9696,4.5923,9.8167,1,Simulated

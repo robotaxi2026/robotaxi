@@ -1,0 +1,5 @@
+,pass
+cross-check service rate within 5%,True
+cross-check mean wait within 5%,False
+sanity: perfect-forecast service not worse (-0.5 pp),True
+sanity: perfect-forecast mean wait not worse (+2%),True

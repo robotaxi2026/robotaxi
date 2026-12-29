@@ -1,0 +1,16 @@
+feature,mean_abs_shap_log
+lag_1,0.7174
+lag_336,0.4352
+zone,0.1644
+slot,0.1261
+lag_2,0.1252
+dropoffs_lag_1,0.1216
+roll_mean_3,0.1216
+roll_mean_48,0.0883
+lag_48,0.0789
+hour,0.0617
+roll_mean_6,0.0555
+dow,0.0356
+zone_mean_train,0.0154
+is_weekend,0.0128
+is_holiday,0.0016

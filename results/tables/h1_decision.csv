@@ -1,0 +1,2 @@
+hypothesis,historical_average_mae,xgboost_mae,reduction_pct,threshold_pct,decision,best_model,evidence
+H1: XGBoost test MAE >= 10% lower than historical average,6.3722,5.3131,16.62,10.0,SUPPORTED,xgboost,Observed demand vs model forecast (test split)
