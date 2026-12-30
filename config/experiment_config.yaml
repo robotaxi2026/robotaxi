@@ -48,6 +48,11 @@ sumo:
   dispatch_period_s: 30
   base_port: 8813
   max_parallel: 6                     # RAM-bound: ~1-1.5 GB per run (SUMO + controller), ~9 GB free
+  gui:                                # sumo-gui view for watching runs (sumo_controller --gui); no effect on results
+    scheme: "real world"              # built-in sumo-gui colour scheme to start from
+    vehicle_exaggeration: 8           # draw vehicles 8x larger
+    show_person_id: true
+    delay_ms: 100                     # pause per 1-s simulation step
   sim_begin: "04:00"                  # service day 04:00 -> 04:00 next day
   sim_end: "28:00"
   speed_calibration:                  # T5.4: vehicle speed factor per time bucket

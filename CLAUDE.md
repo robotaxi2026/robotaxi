@@ -35,6 +35,7 @@ docker compose up -d                              # start SUMO container
 .venv/bin/python -m src.run_experiments pilot      # T5.6 pilot batch (parallel, cached)
 .venv/bin/python -m src.dispatch.fleet_optimizer S2 S3 --days pilot   # T5.8 F_min
 .venv/bin/python -m src.simulation.validate_dispatch --fleet 350      # T5.3 / T5.7 checks
+.venv/bin/python -m src.simulation.sumo_controller --gui              # watch one short run (7-8 h, pilot day) in sumo-gui
 .venv/bin/python -m pytest -q                     # tests
 .venv/bin/python -m src.simulation.smoke_taxi     # SUMO/TraCI end-to-end check
 docker compose exec -T sumo <cmd>                 # run SUMO tools (netconvert, duarouter, ...)
@@ -67,6 +68,7 @@ Run modules with `python -m src.<pkg>.<module>` from the repo root.
   - SUMO's taxi device ends service 8 h after start by default (`device.taxi.end`), removing cruising taxis. The vType sets it to 1e7. The controller raises if any taxi disappears.
   - `vehicle.getDistance` returns −2³⁰ (invalid) while teleporting. The ledger skips negative readings.
   - `findRoute` travel times underestimate real pickup times. ETAs are multiplied by `sumo.eta_correction` (fitted on a validation day, never a test day).
+  - Opening a run's `run.sumocfg` directly in sumo-gui shows no service: `dispatch-algorithm traci` means only the Python controller dispatches (and cancels). Use `sumo_controller --gui`, which tags the run `gui` so it never mixes with result runs. Riders are drawn inside the vehicle, not as separate people.
   - Battery: use net energy = `totalEnergyConsumed − totalEnergyRegenerated` from tripinfo.
 
 ## Research rules (important)

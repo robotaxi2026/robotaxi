@@ -25,7 +25,7 @@ from __future__ import annotations
 import json
 import os
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
 
@@ -41,7 +41,7 @@ from src.dispatch.reactive import Request, Taxi, assign_reactive
 from src.simulation.build_network import NET_DIR
 from src.simulation.demand_generator import day_rng, sample_requests, write_persons, zone_edges
 from src.simulation.fleet_generator import write_fleet, write_sumocfg
-from src.simulation.sumo_server import start_sumo, stop_sumo_on_port
+from src.simulation.sumo_server import start_sumo, stop_sumo_on_port, to_container_path
 
 RUNS = ROOT / "sumo_projects" / "manhattan" / "runs"
 EXPERIMENTS = ROOT / "results" / "experiments"
@@ -186,8 +186,28 @@ def unpark(conn, tid: str) -> None:
         pass
 
 
-def run_simulation(spec: RunSpec, port: int, verbose: bool = True) -> dict:
+def write_gui_settings(path: Path, g: dict) -> None:
+    """sumo-gui view file. A scheme named like a built-in one (e.g. "real world") starts from that
+    scheme; only the attributes given here are changed."""
+    path.write_text(f"""<viewsettings>
+    <scheme name="{g['scheme']}">
+        <vehicles vehicle_exaggeration="{g['vehicle_exaggeration']}"/>
+        <persons personName_show="{int(bool(g['show_person_id']))}"/>
+    </scheme>
+</viewsettings>
+""")
+
+
+def run_simulation(spec: RunSpec, port: int, verbose: bool = True, gui: bool = False,
+                   gui_delay_ms: int | None = None) -> dict:
+    """Run one simulation. gui=True opens sumo-gui (for watching only, never for results): the
+    run gets a "gui" tag, so its run_id, run folder and result JSON never match a real run.
+    View settings come from config sumo.gui (gui_delay_ms overrides delay_ms). The window stays
+    open after the run (SUMO still writes its outputs when the controller disconnects); close it
+    yourself."""
     from src.metrics.performance import compute_metrics          # avoid import cycle
+    if gui and "gui" not in spec.tag.split("-"):
+        spec = replace(spec, tag=f"{spec.tag}-gui" if spec.tag else "gui")
     cfg = load_config()
     sc = cfg["scenarios"][spec.scenario]
     t_wall = time.time()
@@ -220,7 +240,13 @@ def run_simulation(spec: RunSpec, port: int, verbose: bool = True) -> dict:
     subscribed = False
     rng = day_rng(spec.seed, spec.day, stream=4)
 
-    conn = start_sumo(run_dir / "run.sumocfg", port)
+    gui_args = None
+    if gui:     # --start: run without waiting for the Play button
+        g = cfg["sumo"]["gui"]
+        write_gui_settings(run_dir / "view.xml", g)
+        gui_args = ["--start", "--gui-settings-file", to_container_path(run_dir / "view.xml"),
+                    "--delay", str(g["delay_ms"] if gui_delay_ms is None else gui_delay_ms)]
+    conn = start_sumo(run_dir / "run.sumocfg", port, gui=gui, extra_args=gui_args)
     try:
         t = begin_s
         while t < stop_s:
@@ -382,3 +408,22 @@ def run_simulation(spec: RunSpec, port: int, verbose: bool = True) -> dict:
         print(f"  {spec.run_id}: done in {metrics['wall_s']:.0f} s · service {metrics['service_rate']:.3f} · "
               f"wait {metrics['wait_mean_min']:.2f} min")
     return metrics
+
+
+if __name__ == "__main__":
+    import argparse
+    _cfg = load_config()
+    ap = argparse.ArgumentParser(description="Run one simulation, optionally in sumo-gui to watch it.")
+    ap.add_argument("--day", default=_cfg["split"]["pilot_day"], help="a test day (default: pilot day)")
+    ap.add_argument("--scenario", default="S2")
+    ap.add_argument("--fleet", type=int, default=350)
+    ap.add_argument("--begin-h", type=float, default=7.0, help="hours after midnight of --day")
+    ap.add_argument("--end-h", type=float, default=8.0, help="last request time")
+    ap.add_argument("--drain-s", type=int, default=900, help="keep simulating after the last request")
+    ap.add_argument("--port", type=int, default=_cfg["sumo"]["base_port"])
+    ap.add_argument("--gui", action="store_true", help="open sumo-gui (watching only, not for results)")
+    ap.add_argument("--delay", type=int, default=None, help="sumo-gui pause per 1-s step, in ms "
+                    "(default: config sumo.gui.delay_ms)")
+    a = ap.parse_args()
+    run_simulation(RunSpec(day=a.day, scenario=a.scenario, fleet=a.fleet, begin_h=a.begin_h,
+                           end_h=a.end_h, drain_s=a.drain_s), a.port, gui=a.gui, gui_delay_ms=a.delay)
